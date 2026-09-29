@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Castoro, Red_Hat_Display } from "next/font/google";
 import "./globals.css";
-import { COMPANY, FAQS, PRACTICE_AREAS, SITE_URL } from "@/lib/content";
+import Header from "@/components/header";
+import { Footer } from "@/components/sections";
+import { COMPANY, PRACTICE_AREAS, SITE_URL } from "@/lib/content";
 
 const castoro = Castoro({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-castoro", display: "swap" });
 const redhat = Red_Hat_Display({ subsets: ["latin"], weight: ["300", "400", "500", "600"], variable: "--font-redhat", display: "swap" });
@@ -40,11 +42,7 @@ const schema = [
     openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "17:00" }],
     knowsAbout: PRACTICE_AREAS.map((p) => p.title),
   },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-  },
+
 ];
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -52,7 +50,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en-ZA" className={`${castoro.variable} ${redhat.variable}`}>
       <body className="bg-ink font-sans text-paper">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+        <Header />
         {children}
+        <Footer />
       </body>
     </html>
   );

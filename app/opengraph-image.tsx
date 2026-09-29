@@ -15,7 +15,7 @@ export default function Image() {
         {/* Outlined logo file, so the wordmark renders in its real letterforms */}
         {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
         <img src={`${SITE_URL}/kestrel-logo-stacked-reversed.svg`} width={600} height={378} />
-        <div style={{ display: "flex", marginTop: 30, width: 120, height: 2, backgroundColor: "#B59257" }} />
+        <div style={{ display: "flex", marginTop: 30, width: 10, height: 10, backgroundColor: "#B59257", transform: "rotate(45deg)" }} />
         <div style={{ display: "flex", marginTop: 26, color: "#A8A091", fontSize: 24 }}>Commercial attorneys in Sandton, Johannesburg</div>
       </div>
     ),

@@ -1,7 +1,9 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone, Plus } from "lucide-react";
 import KestrelMark from "./symbol";
-import { COMPANY, FAQS, FEES, INSIGHTS, PEOPLE, PRACTICE_AREAS } from "@/lib/content";
+import { COMPANY, FAQS, FEES, PEOPLE, PRACTICE_AREAS } from "@/lib/content";
+import { ARTICLES } from "@/lib/insights";
 
 export function PracticeAreas() {
   return (
@@ -22,13 +24,18 @@ export function PracticeAreas() {
             <article key={p.slug} className="group grid gap-6 border-b border-ink-3 py-10 lg:grid-cols-12 lg:gap-8">
               <p className="font-serif text-3xl text-gold lg:col-span-1">{p.numeral}</p>
               <div className="lg:col-span-5">
-                <h3 className="font-serif text-3xl text-paper">{p.title}</h3>
+                <h3 className="font-serif text-3xl text-paper">
+                  <Link href={`/practice-areas/${p.slug}`} className="transition-colors hover:text-gold-light">{p.title}</Link>
+                </h3>
                 <p className="mt-4 leading-relaxed text-muted-d">{p.summary}</p>
+                <Link href={`/practice-areas/${p.slug}`} className="mt-5 inline-flex items-center gap-2 text-[13px] font-medium uppercase tracking-[0.14em] text-gold hover:text-gold-light">
+                  More about this area <ArrowRight className="h-4 w-4" />
+                </Link>
               </div>
               <ul className="grid gap-2.5 sm:grid-cols-2 lg:col-span-5 lg:col-start-8 lg:grid-cols-1">
                 {p.matters.map((m) => (
                   <li key={m} className="flex gap-3 text-[15px] text-paper/85">
-                    <span className="mt-2.5 block h-px w-4 shrink-0 bg-gold" aria-hidden />
+                    <span className="diamond" aria-hidden />
                     {m}
                   </li>
                 ))}
@@ -104,6 +111,7 @@ export function Fees() {
             </div>
           ))}
         </div>
+        <Link href="/fees" className="mt-4 inline-flex items-center gap-2 text-[13px] font-medium uppercase tracking-[0.14em] text-gold-deep hover:text-ink">The full fee guide <ArrowRight className="h-4 w-4" /></Link>
       </div>
     </section>
   );
@@ -118,13 +126,16 @@ export function People() {
             <p className="label text-gold">Our people</p>
             <h2 className="mt-6 font-serif text-4xl leading-tight sm:text-5xl">The attorneys on your file.</h2>
           </div>
-          <p className="max-w-sm leading-relaxed text-muted-d">Every attorney listed is admitted to practise in South Africa. Qualifications and admission dates are shown for each.</p>
+          <div className="max-w-sm">
+            <p className="leading-relaxed text-muted-d">Every attorney listed is admitted to practise in South Africa. Qualifications and admission dates are shown for each.</p>
+            <Link href="/our-people" className="mt-4 inline-flex items-center gap-2 text-[13px] font-medium uppercase tracking-[0.14em] text-gold hover:text-gold-light">Meet the team <ArrowRight className="h-4 w-4" /></Link>
+          </div>
         </div>
         <div className="mt-14 grid grid-cols-2 gap-px bg-ink-3 lg:grid-cols-4">
           {PEOPLE.map((p) => (
             <article key={p.name} className="bg-ink p-4 sm:p-7">
-              <div className="flex aspect-square w-full items-center justify-center border border-ink-3 bg-ink-2">
-                <span className="font-serif text-4xl tracking-[0.08em] text-gold sm:text-6xl">{p.initials}</span>
+              <div className="relative aspect-[4/5] w-full overflow-hidden border border-ink-3 bg-ink-2">
+                <Image src={p.photo} alt={`Portrait of ${p.name}`} fill sizes="(min-width: 1024px) 22vw, 45vw" className="object-cover" />
               </div>
               <p className="mt-6 text-[12px] font-medium uppercase tracking-[0.18em] text-gold">{p.role}</p>
               <h3 className="mt-2 font-serif text-xl text-paper sm:text-2xl">{p.name}</h3>
@@ -153,10 +164,12 @@ export function Insights() {
           </div>
         </div>
         <div className="border-t-2 border-gold-deep lg:col-span-7">
-          {INSIGHTS.map((a) => (
-            <article key={a.title} className="group border-b border-ink/15 py-8">
+          {ARTICLES.map((a) => (
+            <article key={a.slug} className="group border-b border-ink/15 py-8">
               <p className="text-[12px] font-medium uppercase tracking-[0.18em] text-gold-deep">{a.category} · {a.read}</p>
-              <h3 className="mt-3 font-serif text-2xl leading-snug sm:text-3xl">{a.title}</h3>
+              <h3 className="mt-3 font-serif text-2xl leading-snug sm:text-3xl">
+                <Link href={`/insights/${a.slug}`} className="transition-colors hover:text-gold-deep">{a.title}</Link>
+              </h3>
               <p className="mt-3 leading-relaxed text-muted-l">{a.excerpt}</p>
             </article>
           ))}
@@ -249,7 +262,7 @@ export function Footer() {
             <p className="text-[12px] font-medium uppercase tracking-[0.18em] text-gold">Practice areas</p>
             <ul className="mt-5 space-y-3">
               {PRACTICE_AREAS.map((p) => (
-                <li key={p.slug}><a href="#practice-areas" className="text-muted-d transition-colors hover:text-paper">{p.title}</a></li>
+                <li key={p.slug}><Link href={`/practice-areas/${p.slug}`} className="text-muted-d transition-colors hover:text-paper">{p.title}</Link></li>
               ))}
             </ul>
           </div>
@@ -268,6 +281,11 @@ export function Footer() {
           <p className="max-w-3xl">
             The information on this website is general and is not legal advice. Contacting us through this website does not create an attorney and client relationship.
           </p>
+          <nav className="mt-5 flex flex-wrap gap-x-6 gap-y-2" aria-label="Legal">
+            <Link href="/privacy" className="hover:text-paper">Privacy notice</Link>
+            <Link href="/disclaimer" className="hover:text-paper">Disclaimer</Link>
+            <Link href="/fees" className="hover:text-paper">How we charge</Link>
+          </nav>
           <div className="mt-6 flex flex-col justify-between gap-3 sm:flex-row">
             <p>&copy; {new Date().getFullYear()} {COMPANY.name}</p>
             <p>

@@ -17,11 +17,13 @@ export const COMPANY = {
 };
 
 export const NAV = [
-  { label: "Practice areas", href: "#practice-areas" },
-  { label: "Our people", href: "#people" },
-  { label: "Fees", href: "#fees" },
-  { label: "Insights", href: "#insights" },
+  { label: "Practice areas", href: "/practice-areas" },
+  { label: "Our people", href: "/our-people" },
+  { label: "Fees", href: "/fees" },
+  { label: "Insights", href: "/insights" },
 ];
+
+export const BOOK_HREF = "/#consultation";
 
 export type PracticeArea = {
   slug: string;
@@ -69,11 +71,33 @@ export const PRACTICE_AREAS: PracticeArea[] = [
   },
 ];
 
-export const PEOPLE = [
-  { initials: "NM", name: "Naledi Mokoena", role: "Director", focus: "Commercial and corporate", admitted: "Admitted 2006", quals: "BCom LLB (Wits)" },
-  { initials: "FT", name: "Francois Theron", role: "Director", focus: "Property and conveyancing", admitted: "Admitted 2009, conveyancer 2011", quals: "LLB (Stellenbosch)" },
-  { initials: "PG", name: "Priya Govender", role: "Senior associate", focus: "Employment", admitted: "Admitted 2014", quals: "LLB, LLM Labour Law (UKZN)" },
-  { initials: "TS", name: "Tumelo Sithole", role: "Associate", focus: "Litigation and disputes", admitted: "Admitted 2018", quals: "LLB (UP)" },
+export type Person = {
+  slug: string; name: string; role: string; focus: string; areas: string[];
+  admitted: string; quals: string; photo: string; bio: string;
+};
+
+// Portraits: Pexels stock photography, graded to the brand palette.
+export const PEOPLE: Person[] = [
+  {
+    slug: "naledi-mokoena", name: "Naledi Mokoena", role: "Director", focus: "Commercial and corporate", areas: ["commercial"],
+    admitted: "Admitted 2006", quals: "BCom LLB (Wits)", photo: "/images/people/naledi.webp",
+    bio: "Naledi advises owner-run businesses on shareholder arrangements, commercial contracts and the sale or restructuring of companies. She leads the firm's commercial practice and is the director accountable for most corporate matters.",
+  },
+  {
+    slug: "sipho-ndlovu", name: "Sipho Ndlovu", role: "Director", focus: "Property and conveyancing", areas: ["property"],
+    admitted: "Admitted 2003, conveyancer 2005", quals: "BProc LLB (UJ)", photo: "/images/people/sipho.webp",
+    bio: "Sipho runs the conveyancing department and handles property transfers, bond registrations and sectional title matters. He also reviews sale agreements for buyers and sellers before they sign.",
+  },
+  {
+    slug: "anika-venter", name: "Anika Venter", role: "Senior associate", focus: "Employment", areas: ["employment"],
+    admitted: "Admitted 2014", quals: "LLB, LLM Labour Law (UP)", photo: "/images/people/anika.webp",
+    bio: "Anika acts for employers and employees on contracts, disciplinary processes and dismissals, and represents clients at the CCMA and the Labour Court.",
+  },
+  {
+    slug: "tumelo-sithole", name: "Tumelo Sithole", role: "Associate", focus: "Litigation and family law", areas: ["litigation", "family"],
+    admitted: "Admitted 2018", quals: "LLB (Wits)", photo: "/images/people/tumelo.webp",
+    bio: "Tumelo handles debt recovery, contract disputes and urgent applications, and supports the family law practice on divorce and maintenance matters.",
+  },
 ];
 
 export const FEES = [
@@ -94,27 +118,6 @@ export const FEES = [
     price: "From R1 200",
     unit: "per hour excl. VAT",
     body: "For disputes and open-ended work. Rates are set per attorney, recorded in six-minute units and itemised on a monthly statement.",
-  },
-];
-
-export const INSIGHTS = [
-  {
-    category: "Employment",
-    title: "What actually happens at a CCMA conciliation",
-    excerpt: "Who attends, how long it takes, what the commissioner does, and how to prepare so the day is not wasted.",
-    read: "6 min read",
-  },
-  {
-    category: "Litigation",
-    title: "Prescription: the three-year clock on most debts",
-    excerpt: "Most ordinary debts expire after three years. Here is when the clock starts, what stops it, and why waiting is expensive.",
-    read: "5 min read",
-  },
-  {
-    category: "Property",
-    title: "Buying property: who pays what, and when",
-    excerpt: "Transfer duty, transfer costs, bond registration and the deposit, set out in the order you will actually pay them.",
-    read: "7 min read",
   },
 ];
 

@@ -13,14 +13,16 @@ body {
 :focus-visible { outline: 2px solid #B59257; outline-offset: 3px; }
 
 @layer components {
-  /* Section label: short gold rule plus spaced capitals, no pill or box */
+  /* Section label: small gold diamond plus spaced capitals, no pill, no box, no dash-like rule */
   .label {
     @apply inline-flex items-center gap-3 font-sans text-[11px] font-medium uppercase tracking-label;
   }
   .label::before {
     content: "";
-    @apply block h-px w-8 bg-current;
+    @apply block h-1.5 w-1.5 shrink-0 rotate-45 bg-current;
   }
+  /* List marker: the same diamond, never a short line */
+  .diamond { @apply mt-[0.55em] block h-1.5 w-1.5 shrink-0 rotate-45 bg-gold; }
   .rule { @apply h-px w-full; }
   .btn {
     @apply inline-flex items-center justify-center gap-2 px-6 py-3.5 font-sans text-[13px] font-medium uppercase tracking-[0.16em] transition-colors duration-200;
