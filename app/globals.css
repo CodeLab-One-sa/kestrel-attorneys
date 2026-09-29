@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+body {
+  background: #17120C;
+  color: #F5EBDB;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+::selection { background: rgba(181, 146, 87, 0.35); color: #F5EBDB; }
+:focus-visible { outline: 2px solid #B59257; outline-offset: 3px; }
+
+@layer components {
+  /* Section label: short gold rule plus spaced capitals, no pill or box */
+  .label {
+    @apply inline-flex items-center gap-3 font-sans text-[11px] font-medium uppercase tracking-label;
+  }
+  .label::before {
+    content: "";
+    @apply block h-px w-8 bg-current;
+  }
+  .rule { @apply h-px w-full; }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3.5 font-sans text-[13px] font-medium uppercase tracking-[0.16em] transition-colors duration-200;
+  }
+  .btn-gold { @apply btn bg-gold text-ink hover:bg-gold-light; }
+  .btn-line-dark { @apply btn border border-paper/30 text-paper hover:border-gold hover:text-gold-light; }
+  .btn-line-light { @apply btn border border-ink/30 text-ink hover:border-gold-deep hover:text-gold-deep; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}

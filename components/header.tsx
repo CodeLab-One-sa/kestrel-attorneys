@@ -1,0 +1,72 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { Menu, X } from "lucide-react";
+import { NAV } from "@/lib/content";
+
+function Languages({ className = "" }: { className?: string }) {
+  // Placeholder: Afrikaans and isiZulu versions are planned, only English is live.
+  return (
+    <div className={`flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.2em] ${className}`} aria-label="Language">
+      <span className="text-gold" aria-current="true">EN</span>
+      <span className="text-muted-d/60 cursor-not-allowed" title="Afrikaans version coming soon" aria-disabled="true">AF</span>
+      <span className="text-muted-d/60 cursor-not-allowed" title="isiZulu version coming soon" aria-disabled="true">ZU</span>
+    </div>
+  );
+}
+
+export default function Header() {
+  const [open, setOpen] = useState(false);
+  const [solid, setSolid] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setSolid(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return (
+    <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${solid || open ? "bg-ink/95 backdrop-blur border-b border-ink-3" : "bg-transparent border-b border-transparent"}`}>
+      <div className="mx-auto flex h-20 max-w-page items-center justify-between px-5 lg:px-8">
+        <a href="#top" className="shrink-0" aria-label="Kestrel Attorneys Inc., home">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/kestrel-logo-horizontal-reversed.svg" alt="Kestrel Attorneys Inc." width={246} height={44} className="h-9 w-auto sm:h-11" />
+        </a>
+
+        <nav className="hidden items-center gap-9 lg:flex" aria-label="Main">
+          {NAV.map((n) => (
+            <a key={n.href} href={n.href} className="text-[13px] font-medium uppercase tracking-[0.14em] text-paper/80 transition-colors hover:text-gold-light">
+              {n.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="hidden items-center gap-8 lg:flex">
+          <Languages />
+          <a href="#consultation" className="btn-gold px-5 py-3">Book a consultation</a>
+        </div>
+
+        <button type="button" onClick={() => setOpen((o) => !o)} className="p-2 text-paper lg:hidden" aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? "Close menu" : "Open menu"}>
+          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+        </button>
+      </div>
+
+      {open && (
+        <div id="mobile-nav" className="border-t border-ink-3 bg-ink lg:hidden">
+          <nav className="mx-auto flex max-w-page flex-col px-5 py-4" aria-label="Mobile">
+            {NAV.map((n) => (
+              <a key={n.href} href={n.href} onClick={() => setOpen(false)} className="border-b border-ink-3 py-4 font-serif text-2xl text-paper">
+                {n.label}
+              </a>
+            ))}
+            <div className="flex items-center justify-between py-5">
+              <Languages />
+            </div>
+            <a href="#consultation" onClick={() => setOpen(false)} className="btn-gold mb-3 w-full">Book a consultation</a>
+          </nav>
+        </div>
+      )}
+    </header>
+  );
+}
