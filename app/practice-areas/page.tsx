@@ -37,7 +37,7 @@ export default function PracticeAreasPage() {
           <div className="flex flex-col justify-center bg-ink-2 p-8 lg:p-10">
             <p className="font-serif text-2xl text-paper">Not sure which area applies?</p>
             <p className="mt-3 leading-relaxed text-muted-d">Answer two short questions below and we will point you in the right direction.</p>
-            <a href="#matcher" className="mt-6 inline-flex items-center gap-2 text-[13px] font-medium uppercase tracking-[0.14em] text-gold hover:text-gold-light">
+            <a href="#matcher" className="mt-6 inline-flex items-center gap-2 text-[13px] font-medium uppercase tracking-[0.14em] hit text-gold hover:text-gold-light">
               Find the right help <ArrowRight className="h-4 w-4" />
             </a>
           </div>

@@ -30,9 +30,9 @@ export default function Matcher() {
           <p className="mt-6 max-w-md text-lg font-light leading-relaxed text-muted-l">
             Two quick questions. We will point you to the right practice area and tell you what usually happens next.
           </p>
-          <ol className="mt-10 flex gap-6 text-[12px] font-medium uppercase tracking-[0.18em]" aria-label="Progress">
+          <ol className="mt-10 flex gap-4 text-[11px] font-medium uppercase tracking-[0.14em] sm:gap-6 sm:text-[12px] sm:tracking-[0.18em]" aria-label="Progress">
             {["Situation", "Timing", "Your next step"].map((t, i) => (
-              <li key={t} className={`border-t-2 pt-3 ${step > i ? "border-gold-deep text-ink" : "border-ink/15 text-muted-l"}`} aria-current={step === i + 1 ? "step" : undefined}>
+              <li key={t} className={`whitespace-nowrap border-t-2 pt-3 ${step > i ? "border-gold-deep text-ink" : "border-ink/15 text-muted-l"}`} aria-current={step === i + 1 ? "step" : undefined}>
                 {t}
               </li>
             ))}

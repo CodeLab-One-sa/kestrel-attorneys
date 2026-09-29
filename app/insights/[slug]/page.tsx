@@ -66,7 +66,7 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
               <ol className="mt-4 space-y-3 border-t border-ink/15 pt-4 text-[15px]">
                 {a.sections.map((s, i) => (
                   <li key={s.heading}>
-                    <a href={`#s${i + 1}`} className="text-muted-l transition-colors hover:text-ink">{s.heading}</a>
+                    <a href={`#s${i + 1}`} className="hit-sm text-muted-l transition-colors hover:text-ink">{s.heading}</a>
                   </li>
                 ))}
               </ol>
@@ -85,7 +85,7 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
               This article is general information about South African law as it stood when it was published. It is not legal advice for your matter. For advice on your own situation, book a consultation.
             </div>
             {area && (
-              <Link href={`/practice-areas/${area.slug}`} className="mt-8 inline-flex items-center gap-2 text-[13px] font-medium uppercase tracking-[0.14em] text-gold-deep hover:text-ink">
+              <Link href={`/practice-areas/${area.slug}`} className="mt-8 inline-flex items-center gap-2 text-[13px] font-medium uppercase tracking-[0.14em] hit text-gold-deep hover:text-ink">
                 Our {area.title.toLowerCase()} practice <ArrowRight className="h-4 w-4" />
               </Link>
             )}

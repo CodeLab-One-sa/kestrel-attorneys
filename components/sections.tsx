@@ -28,7 +28,7 @@ export function PracticeAreas() {
                   <Link href={`/practice-areas/${p.slug}`} className="transition-colors hover:text-gold-light">{p.title}</Link>
                 </h3>
                 <p className="mt-4 leading-relaxed text-muted-d">{p.summary}</p>
-                <Link href={`/practice-areas/${p.slug}`} className="mt-5 inline-flex items-center gap-2 text-[13px] font-medium uppercase tracking-[0.14em] text-gold hover:text-gold-light">
+                <Link href={`/practice-areas/${p.slug}`} className="mt-5 inline-flex items-center gap-2 text-[13px] font-medium uppercase tracking-[0.14em] hit text-gold hover:text-gold-light">
                   More about this area <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
@@ -103,15 +103,15 @@ export function Fees() {
         </div>
         <div className="mt-16 grid border-t-2 border-gold-deep md:grid-cols-3">
           {FEES.map((f, i) => (
-            <div key={f.title} className={`py-10 md:px-8 ${i === 0 ? "md:pl-0" : "border-t border-ink/15 md:border-l md:border-t-0"}`}>
+            <div key={f.title} className={`py-10 md:px-6 xl:px-8 ${i === 0 ? "md:pl-0" : "border-t border-ink/15 md:border-l md:border-t-0"}`}>
               <h3 className="text-sm font-medium uppercase tracking-[0.16em] text-muted-l">{f.title}</h3>
-              <p className="mt-5 font-serif text-4xl">{f.price}</p>
+              <p className="mt-5 font-serif text-4xl md:text-[1.65rem] lg:text-3xl xl:text-4xl">{f.price}</p>
               <p className="mt-1 text-sm text-muted-l">{f.unit}</p>
               <p className="mt-6 leading-relaxed">{f.body}</p>
             </div>
           ))}
         </div>
-        <Link href="/fees" className="mt-4 inline-flex items-center gap-2 text-[13px] font-medium uppercase tracking-[0.14em] text-gold-deep hover:text-ink">The full fee guide <ArrowRight className="h-4 w-4" /></Link>
+        <Link href="/fees" className="mt-4 inline-flex items-center gap-2 text-[13px] font-medium uppercase tracking-[0.14em] hit text-gold-deep hover:text-ink">The full fee guide <ArrowRight className="h-4 w-4" /></Link>
       </div>
     </section>
   );
@@ -128,7 +128,7 @@ export function People() {
           </div>
           <div className="max-w-sm">
             <p className="leading-relaxed text-muted-d">Every attorney listed is admitted to practise in South Africa. Qualifications and admission dates are shown for each.</p>
-            <Link href="/our-people" className="mt-4 inline-flex items-center gap-2 text-[13px] font-medium uppercase tracking-[0.14em] text-gold hover:text-gold-light">Meet the team <ArrowRight className="h-4 w-4" /></Link>
+            <Link href="/our-people" className="mt-4 inline-flex items-center gap-2 text-[13px] font-medium uppercase tracking-[0.14em] hit text-gold hover:text-gold-light">Meet the team <ArrowRight className="h-4 w-4" /></Link>
           </div>
         </div>
         <div className="mt-14 grid grid-cols-2 gap-px bg-ink-3 lg:grid-cols-4">
@@ -262,7 +262,7 @@ export function Footer() {
             <p className="text-[12px] font-medium uppercase tracking-[0.18em] text-gold">Practice areas</p>
             <ul className="mt-5 space-y-3">
               {PRACTICE_AREAS.map((p) => (
-                <li key={p.slug}><Link href={`/practice-areas/${p.slug}`} className="text-muted-d transition-colors hover:text-paper">{p.title}</Link></li>
+                <li key={p.slug}><Link href={`/practice-areas/${p.slug}`} className="hit-sm text-muted-d transition-colors hover:text-paper">{p.title}</Link></li>
               ))}
             </ul>
           </div>
@@ -270,8 +270,8 @@ export function Footer() {
             <p className="text-[12px] font-medium uppercase tracking-[0.18em] text-gold">Contact</p>
             <ul className="mt-5 space-y-3 text-muted-d">
               <li>{COMPANY.address}</li>
-              <li><a href={COMPANY.phoneHref} className="hover:text-paper">{COMPANY.phone}</a></li>
-              <li><a href={`mailto:${COMPANY.email}`} className="hover:text-paper">{COMPANY.email}</a></li>
+              <li><a href={COMPANY.phoneHref} className="hit-sm hover:text-paper">{COMPANY.phone}</a></li>
+              <li><a href={`mailto:${COMPANY.email}`} className="hit-sm hover:text-paper">{COMPANY.email}</a></li>
               <li>{COMPANY.hours}</li>
             </ul>
           </div>
@@ -282,15 +282,15 @@ export function Footer() {
             The information on this website is general and is not legal advice. Contacting us through this website does not create an attorney and client relationship.
           </p>
           <nav className="mt-5 flex flex-wrap gap-x-6 gap-y-2" aria-label="Legal">
-            <Link href="/privacy" className="hover:text-paper">Privacy notice</Link>
-            <Link href="/disclaimer" className="hover:text-paper">Disclaimer</Link>
-            <Link href="/fees" className="hover:text-paper">How we charge</Link>
+            <Link href="/privacy" className="hit-sm hover:text-paper">Privacy notice</Link>
+            <Link href="/disclaimer" className="hit-sm hover:text-paper">Disclaimer</Link>
+            <Link href="/fees" className="hit-sm hover:text-paper">How we charge</Link>
           </nav>
           <div className="mt-6 flex flex-col justify-between gap-3 sm:flex-row">
             <p>&copy; {new Date().getFullYear()} {COMPANY.name}</p>
             <p>
               Concept website built by{" "}
-              <a href={COMPANY.codelab} target="_blank" rel="noopener" className="inline-flex items-center gap-1 text-gold hover:text-gold-light">
+              <a href={COMPANY.codelab} target="_blank" rel="noopener" className="hit inline-flex items-center gap-1 text-gold hover:text-gold-light">
                 CodeLab One <ArrowUpRight className="h-3.5 w-3.5" />
               </a>. Kestrel Attorneys Inc. is a fictional firm.
             </p>

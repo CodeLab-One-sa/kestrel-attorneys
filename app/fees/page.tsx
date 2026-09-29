@@ -12,9 +12,9 @@ export const metadata: Metadata = {
 };
 
 const RATES = [
-  ["Directors", "R2 400 per hour"],
-  ["Senior associates", "R1 800 per hour"],
-  ["Associates", "R1 200 per hour"],
+  ["Directors", "R2 400"],
+  ["Senior associates", "R1 800"],
+  ["Associates", "R1 200"],
 ];
 
 const PRINCIPLES = [
@@ -46,9 +46,9 @@ export default function FeesPage() {
         <div className="mx-auto max-w-page px-5 py-20 lg:px-8 lg:py-24">
           <div className="grid border-t-2 border-gold-deep md:grid-cols-3">
             {FEES.map((f, i) => (
-              <div key={f.title} className={`py-10 md:px-8 ${i === 0 ? "md:pl-0" : "border-t border-ink/15 md:border-l md:border-t-0"}`}>
+              <div key={f.title} className={`py-10 md:px-6 xl:px-8 ${i === 0 ? "md:pl-0" : "border-t border-ink/15 md:border-l md:border-t-0"}`}>
                 <h2 className="text-sm font-medium uppercase tracking-[0.16em] text-muted-l">{f.title}</h2>
-                <p className="mt-5 font-serif text-4xl">{f.price}</p>
+                <p className="mt-5 font-serif text-4xl md:text-[1.65rem] lg:text-3xl xl:text-4xl">{f.price}</p>
                 <p className="mt-1 text-sm text-muted-l">{f.unit}</p>
                 <p className="mt-6 leading-relaxed">{f.body}</p>
               </div>
@@ -71,7 +71,10 @@ export default function FeesPage() {
                 {RATES.map(([who, rate]) => (
                   <tr key={who} className="border-b border-ink-3">
                     <th scope="row" className="py-5 font-serif text-xl font-normal text-paper">{who}</th>
-                    <td className="py-5 text-right text-lg text-gold">{rate}</td>
+                    <td className="whitespace-nowrap py-5 pl-4 text-right">
+                      <span className="block font-serif text-2xl text-gold">{rate}</span>
+                      <span className="block text-[12px] uppercase tracking-[0.14em] text-muted-d">per hour</span>
+                    </td>
                   </tr>
                 ))}
               </tbody>

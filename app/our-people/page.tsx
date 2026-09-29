@@ -48,7 +48,7 @@ export default function PeoplePage() {
                     {p.areas.map((a) => {
                       const area = PRACTICE_AREAS.find((x) => x.slug === a)!;
                       return (
-                        <Link key={a} href={`/practice-areas/${a}`} className="text-[13px] font-medium uppercase tracking-[0.14em] text-gold hover:text-gold-light">
+                        <Link key={a} href={`/practice-areas/${a}`} className="hit-sm text-[13px] font-medium uppercase tracking-[0.14em] text-gold hover:text-gold-light">
                           {area.title}
                         </Link>
                       );

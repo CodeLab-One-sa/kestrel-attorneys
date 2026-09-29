@@ -315,7 +315,7 @@ export default function Booking() {
                 <div key={k as string} className="grid grid-cols-[7rem_1fr_auto] items-start gap-4 border-b border-ink/15 py-4 sm:grid-cols-[10rem_1fr_auto]">
                   <dt className="text-[12px] font-medium uppercase tracking-[0.14em] text-muted-l">{k}</dt>
                   <dd className="break-words">{v}</dd>
-                  <button type="button" onClick={() => setStep(s as number)} className="text-sm text-gold-deep underline underline-offset-2 hover:text-ink">Change</button>
+                  <button type="button" onClick={() => setStep(s as number)} className="hit-sm text-sm text-gold-deep underline underline-offset-2 hover:text-ink">Change</button>
                 </div>
               ))}
             </dl>

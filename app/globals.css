@@ -24,6 +24,10 @@ body {
   /* List marker: the same diamond, never a short line */
   .diamond { @apply mt-[0.55em] block h-1.5 w-1.5 shrink-0 rotate-45 bg-gold; }
   .rule { @apply h-px w-full; }
+  /* Bigger touch targets for text links. An invisible layer extends the clickable area; layout is untouched. */
+  .hit, .hit-sm { position: relative; }
+  .hit::after { content: ""; position: absolute; inset: -12px -6px; }
+  .hit-sm::after { content: ""; position: absolute; inset: -7px -4px; }
   .btn {
     @apply inline-flex items-center justify-center gap-2 px-6 py-3.5 font-sans text-[13px] font-medium uppercase tracking-[0.16em] transition-colors duration-200;
   }

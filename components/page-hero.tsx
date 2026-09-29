@@ -36,7 +36,7 @@ export default function PageHero({
               <li key={c.href} className="flex items-center gap-3">
                 {i > 0 && <span className="block h-1 w-1 rotate-45 bg-gold/70" aria-hidden />}
                 {i < all.length - 1 ? (
-                  <Link href={c.href} className="transition-colors hover:text-paper">{c.label}</Link>
+                  <Link href={c.href} className="hit-sm transition-colors hover:text-paper">{c.label}</Link>
                 ) : (
                   <span aria-current="page" className="text-paper/80">{c.label}</span>
                 )}

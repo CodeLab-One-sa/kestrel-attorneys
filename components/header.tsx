@@ -22,6 +22,24 @@ export default function Header() {
   const pathname = usePathname();
   const [solid, setSolid] = useState(false);
 
+  // Mobile menu: close on Escape, and stop the page scrolling behind it while open.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => { document.body.style.overflow = prev; window.removeEventListener("keydown", onKey); };
+  }, [open]);
+
+  // Close the menu if the viewport grows past the mobile breakpoint.
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const onChange = () => mq.matches && setOpen(false);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
   useEffect(() => {
     const onScroll = () => setSolid(window.scrollY > 24);
     onScroll();
@@ -34,20 +52,20 @@ export default function Header() {
       <div className="mx-auto flex h-20 max-w-page items-center justify-between px-5 lg:px-8">
         <Link href="/" className="shrink-0" aria-label="Kestrel Attorneys Inc., home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/kestrel-logo-horizontal-reversed.svg" alt="Kestrel Attorneys Inc." width={246} height={44} className="h-9 w-auto sm:h-11" />
+          <img src="/kestrel-logo-horizontal-reversed.svg" alt="Kestrel Attorneys Inc." width={246} height={44} className="h-9 w-auto sm:h-11 lg:h-9 xl:h-11" />
         </Link>
 
-        <nav className="hidden items-center gap-9 lg:flex" aria-label="Main">
+        <nav className="hidden items-center gap-6 lg:flex xl:gap-9" aria-label="Main">
           {NAV.map((n) => (
-            <Link key={n.href} href={n.href} aria-current={pathname.startsWith(n.href) ? "page" : undefined} className={`text-[13px] font-medium uppercase tracking-[0.14em] transition-colors hover:text-gold-light ${pathname.startsWith(n.href) ? "text-gold" : "text-paper/80"}`}>
+            <Link key={n.href} href={n.href} aria-current={pathname.startsWith(n.href) ? "page" : undefined} className={`hit whitespace-nowrap text-[13px] font-medium uppercase tracking-[0.12em] transition-colors hover:text-gold-light xl:tracking-[0.14em] ${pathname.startsWith(n.href) ? "text-gold" : "text-paper/80"}`}>
               {n.label}
             </Link>
           ))}
         </nav>
 
         <div className="hidden items-center gap-8 lg:flex">
-          <Languages />
-          <Link href={BOOK_HREF} className="btn-gold px-5 py-3">Book a consultation</Link>
+          <Languages className="hidden xl:flex" />
+          <Link href={BOOK_HREF} className="btn-gold whitespace-nowrap px-5 py-3">Book a consultation</Link>
         </div>
 
         <button type="button" onClick={() => setOpen((o) => !o)} className="p-2 text-paper lg:hidden" aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? "Close menu" : "Open menu"}>
@@ -56,7 +74,7 @@ export default function Header() {
       </div>
 
       {open && (
-        <div id="mobile-nav" className="border-t border-ink-3 bg-ink lg:hidden">
+        <div id="mobile-nav" className="max-h-[calc(100svh-5rem)] overflow-y-auto overscroll-contain border-t border-ink-3 bg-ink lg:hidden">
           <nav className="mx-auto flex max-w-page flex-col px-5 py-4" aria-label="Mobile">
             {NAV.map((n) => (
               <Link key={n.href} href={n.href} onClick={() => setOpen(false)} className="border-b border-ink-3 py-4 font-serif text-2xl text-paper">
