@@ -1,0 +1,12 @@
+/* Metric-matched fallbacks so text does not jump when the web fonts arrive (layout shift).
+   Each face targets a font that ships on a major platform: Windows, Apple, Android, Linux.
+   Values computed from the font files: size-adjust matches average text width,
+   the overrides match Castoro and Red Hat Display vertical metrics. */
+@font-face { font-family: "Kestrel Sans Fallback Arial"; src: local("Arial"); size-adjust: 97.18%; ascent-override: 104.76%; descent-override: 31.39%; line-gap-override: 0.00%; }
+@font-face { font-family: "Kestrel Sans Fallback Helvetica"; src: local("Helvetica"); size-adjust: 97.18%; ascent-override: 104.76%; descent-override: 31.39%; line-gap-override: 0.00%; }
+@font-face { font-family: "Kestrel Sans Fallback Roboto"; src: local("Roboto"); size-adjust: 99.30%; ascent-override: 102.51%; descent-override: 30.71%; line-gap-override: 0.00%; }
+@font-face { font-family: "Kestrel Sans Fallback DejaVu Sans"; src: local("DejaVu Sans"); size-adjust: 87.95%; ascent-override: 115.75%; descent-override: 34.68%; line-gap-override: 0.00%; }
+@font-face { font-family: "Kestrel Serif Fallback Times New Roman"; src: local("Times New Roman"); size-adjust: 109.30%; ascent-override: 69.08%; descent-override: 22.42%; line-gap-override: 30.19%; }
+@font-face { font-family: "Kestrel Serif Fallback Times"; src: local("Times"); size-adjust: 109.30%; ascent-override: 69.08%; descent-override: 22.42%; line-gap-override: 30.19%; }
+@font-face { font-family: "Kestrel Serif Fallback Noto Serif"; src: local("Noto Serif"); size-adjust: 94.93%; ascent-override: 79.53%; descent-override: 25.81%; line-gap-override: 34.76%; }
+@font-face { font-family: "Kestrel Serif Fallback DejaVu Serif"; src: local("DejaVu Serif"); size-adjust: 87.63%; ascent-override: 86.15%; descent-override: 27.96%; line-gap-override: 37.66%; }

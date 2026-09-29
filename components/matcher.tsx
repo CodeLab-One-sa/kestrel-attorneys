@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ArrowRight, RotateCcw } from "lucide-react";
 import Link from "next/link";
-import { BOOK_HREF, MATCHER_SITUATIONS, MATCHER_URGENCY, PRACTICE_AREAS } from "@/lib/content";
+import { MATCHER_SITUATIONS, MATCHER_URGENCY, PRACTICE_AREAS } from "@/lib/content";
 
 export default function Matcher() {
   const [situation, setSituation] = useState<string | null>(null);
@@ -89,7 +89,7 @@ export default function Matcher() {
                   <p className="text-[15px] leading-relaxed text-muted-l">{u.note}</p>
                 </div>
                 <div className="flex flex-col gap-3 sm:flex-row">
-                  <Link href={BOOK_HREF} className="btn bg-ink text-paper hover:bg-ink-2">Book a consultation <ArrowRight className="h-4 w-4" /></Link>
+                  <Link href={`/book?area=${area.slug}&urgency=${u.id}`} className="btn bg-ink text-paper hover:bg-ink-2">Book a consultation <ArrowRight className="h-4 w-4" /></Link>
                   <Link href={`/practice-areas/${area.slug}`} className="btn-line-light">About {area.title.toLowerCase()}</Link>
                 </div>
                 <div>

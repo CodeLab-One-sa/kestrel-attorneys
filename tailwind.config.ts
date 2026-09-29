@@ -18,12 +18,13 @@ const config: Config = {
         paper: "#F5EBDB",        // logo wordmark on dark
         "muted-d": "#A8A091",    // secondary text on dark (7.2:1)
         "muted-l": "#5E564A",    // secondary text on cream (6.2:1)
+        error: "#9A2A1A",        // form errors on cream
       },
       fontFamily: {
         // Castoro: closest Google Fonts match to the KESTREL wordmark
-        serif: ["var(--font-castoro)", "Georgia", "serif"],
+        serif: ["var(--font-castoro)"],
         // Red Hat Display: closest match to ATTORNEYS INC.
-        sans: ["var(--font-redhat)", "system-ui", "sans-serif"],
+        sans: ["var(--font-redhat)"],
       },
       letterSpacing: { label: "0.28em", wordmark: "0.18em" },
       maxWidth: { page: "76rem" },

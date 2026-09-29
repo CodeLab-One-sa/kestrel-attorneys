@@ -12,7 +12,6 @@ export const COMPANY = {
   email: "info@kestrelattorneys.co.za",
   address: "6th Floor, 21 Fredman Drive, Sandton, 2196",
   hours: "Monday to Friday, 08:00 to 17:00",
-  whatsapp: "https://wa.me/27115682140",
   codelab: "https://codelabone.co.za/industries/law-firms",
 };
 
@@ -23,7 +22,7 @@ export const NAV = [
   { label: "Insights", href: "/insights" },
 ];
 
-export const BOOK_HREF = "/#consultation";
+export const BOOK_HREF = "/book";
 
 export type PracticeArea = {
   slug: string;

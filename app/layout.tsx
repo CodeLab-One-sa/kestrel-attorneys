@@ -1,12 +1,22 @@
 import type { Metadata } from "next";
 import { Castoro, Red_Hat_Display } from "next/font/google";
+import "./fallback-fonts.css";
 import "./globals.css";
 import Header from "@/components/header";
 import { Footer } from "@/components/sections";
 import { COMPANY, PRACTICE_AREAS, SITE_URL } from "@/lib/content";
 
-const castoro = Castoro({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-castoro", display: "swap" });
-const redhat = Red_Hat_Display({ subsets: ["latin"], weight: ["300", "400", "500", "600"], variable: "--font-redhat", display: "swap" });
+// Fallbacks are metric-matched per platform in fallback-fonts.css, so text does not jump when the web fonts load.
+const castoro = Castoro({
+  subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-castoro", display: "swap",
+  adjustFontFallback: false,
+  fallback: ["Kestrel Serif Fallback Times New Roman", "Kestrel Serif Fallback Times", "Kestrel Serif Fallback Noto Serif", "Kestrel Serif Fallback DejaVu Serif", "Georgia", "serif"],
+});
+const redhat = Red_Hat_Display({
+  subsets: ["latin"], weight: ["300", "400", "500"], variable: "--font-redhat", display: "swap",
+  adjustFontFallback: false,
+  fallback: ["Kestrel Sans Fallback Arial", "Kestrel Sans Fallback Helvetica", "Kestrel Sans Fallback Roboto", "Kestrel Sans Fallback DejaVu Sans", "system-ui", "sans-serif"],
+});
 
 const TITLE = "Kestrel Attorneys Inc. | Commercial attorneys in Sandton";
 const DESC = "Commercial, property, employment, litigation and family law for Gauteng businesses and families. Fees agreed in writing before work starts. Sandton, Johannesburg.";

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 const FACTS = [
@@ -23,7 +24,7 @@ export default function Hero() {
           We advise owner-run businesses, property owners and families across Gauteng. You will know what we think, what it will cost, and what happens next.
         </p>
         <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-          <a href="#consultation" className="btn-gold">Book a consultation <ArrowRight className="h-4 w-4" /></a>
+          <Link href="/book" className="btn-gold">Book a consultation <ArrowRight className="h-4 w-4" /></Link>
           <a href="#matcher" className="btn-line-dark">Find the right help</a>
         </div>
 

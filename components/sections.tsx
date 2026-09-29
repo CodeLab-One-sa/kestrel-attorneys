@@ -216,10 +216,10 @@ export function Consultation() {
           <p className="label text-gold">Book a consultation</p>
           <h2 className="mt-6 font-serif text-4xl leading-tight sm:text-6xl">Start with 45 minutes and a clear answer.</h2>
           <p className="mt-6 max-w-xl text-lg font-light leading-relaxed text-paper/80">
-            Tell us briefly what it is about. We confirm a time within one working day, at our Sandton office or by video call.
+            Choose a time online in four short steps. We confirm within one working day, at our Sandton office or by video call.
           </p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-            <a href={`mailto:${COMPANY.email}?subject=Consultation%20request`} className="btn-gold">Request a consultation <ArrowRight className="h-4 w-4" /></a>
+            <Link href="/book" className="btn-gold">Book a consultation <ArrowRight className="h-4 w-4" /></Link>
             <a href={COMPANY.phoneHref} className="btn-line-dark">Call {COMPANY.phone}</a>
           </div>
         </div>

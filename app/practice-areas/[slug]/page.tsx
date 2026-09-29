@@ -104,9 +104,12 @@ export default function AreaPage({ params }: { params: { slug: string } }) {
           <div className="lg:col-span-5">
             <p className="label text-gold">Fees for this work</p>
             <p className="mt-6 text-lg font-light leading-relaxed text-paper/85">{d.fees}</p>
-            <Link href="/fees" className="mt-6 inline-flex items-center gap-2 text-[13px] font-medium uppercase tracking-[0.14em] text-gold hover:text-gold-light">
-              How we charge <ArrowRight className="h-4 w-4" />
-            </Link>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+              <Link href={`/book?area=${area.slug}`} className="btn-gold">Book a consultation <ArrowRight className="h-4 w-4" /></Link>
+              <Link href="/fees" className="inline-flex items-center gap-2 text-[13px] font-medium uppercase tracking-[0.14em] text-gold hover:text-gold-light">
+                How we charge <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
           </div>
           <div className="lg:col-span-6 lg:col-start-7">
             <p className="label text-gold">Who you will work with</p>
