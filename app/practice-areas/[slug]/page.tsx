@@ -14,7 +14,8 @@ export function generateStaticParams() {
   return PRACTICE_AREAS.map((p) => ({ slug: p.slug }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
+export async function generateMetadata(props: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const params = await props.params;
   const d = AREA_DETAILS[params.slug];
   if (!d) return {};
   const url = `/practice-areas/${params.slug}`;
@@ -26,7 +27,8 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   };
 }
 
-export default function AreaPage({ params }: { params: { slug: string } }) {
+export default async function AreaPage(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   const area = PRACTICE_AREAS.find((p) => p.slug === params.slug);
   const d = AREA_DETAILS[params.slug];
   if (!area || !d) notFound();

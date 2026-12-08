@@ -13,7 +13,8 @@ export function generateStaticParams() {
   return ARTICLES.map((a) => ({ slug: a.slug }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
+export async function generateMetadata(props: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const params = await props.params;
   const a = getArticle(params.slug);
   if (!a) return {};
   const url = `/insights/${a.slug}`;
@@ -28,7 +29,8 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
 const AREA_FOR: Record<string, string> = { Employment: "employment", Litigation: "litigation", Property: "property" };
 const fmt = (iso: string) => new Date(iso).toLocaleDateString("en-ZA", { day: "numeric", month: "long", year: "numeric" });
 
-export default function ArticlePage({ params }: { params: { slug: string } }) {
+export default async function ArticlePage(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   const a = getArticle(params.slug);
   if (!a) notFound();
   const area = PRACTICE_AREAS.find((p) => p.slug === AREA_FOR[a.category]);
